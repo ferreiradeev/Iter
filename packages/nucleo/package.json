@@ -1,0 +1,38 @@
+{
+  "name": "@iter/nucleo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./banco": {
+      "types": "./dist/banco/index.d.ts",
+      "default": "./dist/banco/index.js"
+    },
+    "./mapeamento": {
+      "types": "./dist/mapeamento/index.d.ts",
+      "default": "./dist/mapeamento/index.js"
+    },
+    "./ponte": {
+      "types": "./dist/ponte/clientePonte.d.ts",
+      "default": "./dist/ponte/clientePonte.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "ping-ponte": "node dist/scripts/pingPonte.js"
+  },
+  "dependencies": {
+    "@iter/compartilhado": "*",
+    "better-sqlite3": "^13.1.1",
+    "ffmpeg-static": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0"
+  }
+}

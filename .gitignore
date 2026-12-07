@@ -1,0 +1,19 @@
+node_modules/
+dist/
+out/
+*.tsbuildinfo
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Dados locais do Iter (banco, vídeos, prints, relatórios)
+dados/
+*.db
+*.db-journal
+*.mp4
+
+.env
+.env.*

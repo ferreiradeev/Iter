@@ -1,0 +1,24 @@
+{
+  "name": "iter",
+  "private": true,
+  "description": "Agente de testes com IA para apps desktop .NET (WinForms)",
+  "workspaces": [
+    "packages/compartilhado",
+    "packages/nucleo",
+    "apps/painel"
+  ],
+  "scripts": {
+    "build": "tsc -b packages/compartilhado packages/nucleo && npm run build:ponte",
+    "build:ts": "tsc -b packages/compartilhado packages/nucleo",
+    "build:ponte": "dotnet build ponte/Iter.Ponte/Iter.Ponte.csproj",
+    "dev": "npm run build:ts && npm run dev -w @iter/painel",
+    "typecheck": "tsc -b packages/compartilhado packages/nucleo && npm run typecheck -w @iter/painel"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}

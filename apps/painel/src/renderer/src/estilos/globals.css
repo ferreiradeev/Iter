@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@xyflow/react/dist/style.css";
+
+/*
+ * Tokens do Iter (design_telas.md, seção 1). Use sempre os nomes semânticos
+ * (bg-superficie, text-texto-sutil...), nunca o hex direto nos componentes.
+ * A cor da marca é configurável num único lugar: --destaque.
+ */
+:root {
+  --fundo-app: #f6f7f7;
+  --superficie: #ffffff;
+  --superficie-sutil: #fafafa;
+  --borda: #e4e4e7;
+  --borda-input: #d4d4d8;
+  --borda-fraca: #f0f0f1;
+  --texto: #18181b;
+  --texto-forte-2: #3f3f46;
+  --texto-secundario: #52525b;
+  --texto-sutil: #71717a;
+  --destaque: #0f766e;
+  --destaque-suave: #e7f3f1;
+  --destaque-texto: #0f5f58;
+
+  /* Status: fundo / texto / ícone. Sempre acompanhados de texto. */
+  --passou-fundo: #dcfce7;
+  --passou-texto: #166534;
+  --passou-icone: #15803d;
+  --falhou-fundo: #fee2e2;
+  --falhou-texto: #991b1b;
+  --falhou-icone: #b91c1c;
+  --executando-fundo: #fef3c7;
+  --executando-texto: #92400e;
+  --executando-icone: #b45309;
+  --fila-fundo: #f4f4f5;
+  --fila-texto: #3f3f46;
+  --fila-icone: #d4d4d8;
+
+  --alerta-borda: #fca5a5;
+  --linha-falha: #fffbfb;
+  --hover-neutro: #f4f4f5;
+
+  /* HeroUI passa a seguir os tokens do Iter. */
+  --accent: var(--destaque);
+  --accent-foreground: #ffffff;
+  --focus: var(--destaque);
+  --background: var(--fundo-app);
+  --foreground: var(--texto);
+}
+
+@theme inline {
+  --color-fundo-app: var(--fundo-app);
+  --color-superficie: var(--superficie);
+  --color-superficie-sutil: var(--superficie-sutil);
+  --color-borda: var(--borda);
+  --color-borda-input: var(--borda-input);
+  --color-borda-fraca: var(--borda-fraca);
+  --color-texto: var(--texto);
+  --color-texto-forte-2: var(--texto-forte-2);
+  --color-texto-secundario: var(--texto-secundario);
+  --color-texto-sutil: var(--texto-sutil);
+  --color-destaque: var(--destaque);
+  --color-destaque-suave: var(--destaque-suave);
+  --color-destaque-texto: var(--destaque-texto);
+
+  --color-passou-fundo: var(--passou-fundo);
+  --color-passou-texto: var(--passou-texto);
+  --color-passou-icone: var(--passou-icone);
+  --color-falhou-fundo: var(--falhou-fundo);
+  --color-falhou-texto: var(--falhou-texto);
+  --color-falhou-icone: var(--falhou-icone);
+  --color-executando-fundo: var(--executando-fundo);
+  --color-executando-texto: var(--executando-texto);
+  --color-executando-icone: var(--executando-icone);
+  --color-fila-fundo: var(--fila-fundo);
+  --color-fila-texto: var(--fila-texto);
+  --color-fila-icone: var(--fila-icone);
+
+  --color-alerta-borda: var(--alerta-borda);
+  --color-linha-falha: var(--linha-falha);
+  --color-hover-neutro: var(--hover-neutro);
+
+  /* Escala compacta: texto base de 13px (text-sm). */
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.5;
+
+  --font-sans: "Inter Variable", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", Consolas, monospace;
+}
+
+html,
+body,
+#raiz {
+  height: 100%;
+}
+
+/* A janela não rola: o AppShell tem a altura da janela e só o conteúdo rola. */
+html,
+body {
+  overflow: hidden;
+}
+
+body {
+  background: var(--fundo-app);
+  color: var(--texto);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Foco visível: anel de 2px na cor de destaque, 2px de afastamento. */
+:focus-visible,
+[data-focus-visible="true"] {
+  outline: 2px solid var(--destaque);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* O visual é plano: sem sombras, só bordas. */
+.react-flow__controls {
+  box-shadow: none;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Barra de título própria: o que está marcado como "arrastar" move a janela
+   (e o duplo clique maximiza). Botões e campos dentro dela precisam de "nao-arrastar". */
+.arrastar-janela {
+  -webkit-app-region: drag;
+}
+.nao-arrastar {
+  -webkit-app-region: no-drag;
+}
